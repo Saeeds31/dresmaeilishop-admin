@@ -108,9 +108,7 @@
 
           <div class="border-box">
             <div class="col-md-12 mb-3">
-              <label class="form-label">اسلاگ محصول</label>
-              <input v-model="form.slug" type="text" class="form-control" />
-              <span v-if="errors.step1.slug" class="text-danger">{{ errors.step1.slug[0] }}</span>
+              <sluger v-model="form.slug" label="اسلاگ " :error="errors.step1.slug" />
             </div>
             <div class="col-md-12 mb-3">
               <label class="form-label">آستانه کم بود موجودی</label>
@@ -349,6 +347,7 @@ import axios from 'axios'
 import { toast } from 'vue3-toastify'
 import 'vue3-toastify/dist/index.css'
 import { useAdmin } from '@/stores/modules/admin'
+import sluger from '@/components/shared/sluger.vue'
 
 const store = useAdmin()
 const checkPermission = store.checkPermission
@@ -428,11 +427,13 @@ function imagesLoaded(files) {
   form.value.images = [...form.value.images, ...newFiles]
 }
 function imageDeleted(fileRecord, removeFn) {
-  if (fileRecord.id) {
-    // عکس ذخیره‌شده روی سرور → برای حذف سمت سرور علامت بزن
-    deletedImages.value.push(fileRecord.id)
+  let adddress = 'http://api.dresmaeilishop.ir/storage_public/'
+  let finded = product.value.images.find((img) => adddress + img.path == fileRecord.urlValue)
+  // اگه عکس از تصاویر قدیمی (دارای id) بود، برای حذف سمت سرور علامت بزن
+  if (finded) {
+    deletedImages.value.push(finded.id)
   } else {
-    // عکس جدیدی که هنوز ارسال نشده
+    // عکس تازه‌آپلودشده‌ای که هنوز سیو نشده، فقط از لیست ارسال خارج می‌شه
     form.value.images = form.value.images.filter((f) => f !== fileRecord.file)
   }
   if (removeFn)

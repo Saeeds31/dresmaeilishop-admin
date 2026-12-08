@@ -16,12 +16,9 @@
         </b-col>
 
         <!-- Slug -->
-        <b-col cols="12" md="6">
-          <b-form-group label="Slug" label-for="slug">
-            <b-form-input id="slug" v-model="form.slug" />
-            <small v-if="errors.slug" class="text-danger">{{ errors.slug[0] }}</small>
-          </b-form-group>
-        </b-col>
+        <div class="col-md-6">
+          <sluger v-model="form.slug" label="اسلاگ مقاله " :error="errors.slug" />
+        </div>
 
         <!-- Parent Category (Treeselect) -->
         <b-col cols="12" md="6">
@@ -79,6 +76,7 @@ import Treeselect from 'vue3-treeselect'
 import 'vue3-treeselect/dist/vue3-treeselect.css'
 import Editor from '@/components/shared/Editor.vue'
 import { useRoute } from 'vue-router'
+import sluger from '@/components/shared/sluger.vue'
 import { useAdmin } from '@/stores/modules/admin';
 const store = useAdmin();
 const checkPermission = store.checkPermission;

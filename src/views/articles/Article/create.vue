@@ -18,10 +18,7 @@
 
                 <!-- Slug -->
                 <b-col cols="12" md="6">
-                    <b-form-group label="Slug" label-for="slug">
-                        <b-form-input id="slug" v-model="form.slug" placeholder="slug مقاله" />
-                        <small class="text-danger" v-if="errors.slug">{{ errors.slug[0] }}</small>
-                    </b-form-group>
+                   <sluger v-model="form.slug" label="اسلاگ  " :error="errors.slug" />
                 </b-col>
                 <b-col cols="12" md="6">
                     <b-form-group label="دسته‌بندی " label-for="category_ids">
@@ -110,6 +107,7 @@ import Treeselect from 'vue3-treeselect'
 import 'vue3-treeselect/dist/vue3-treeselect.css'
 import Editor from '@/components/shared/editor.vue';
 import { displayError } from '@/composable/useError'
+import sluger from '@/components/shared/sluger.vue'
 import { useAdmin } from '@/stores/modules/admin';
 const store = useAdmin();
 const checkPermission = store.checkPermission;

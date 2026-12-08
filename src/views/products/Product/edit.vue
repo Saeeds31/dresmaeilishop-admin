@@ -104,9 +104,7 @@
 
               <div class="border-box">
                 <div class="col-md-12 mb-3">
-                  <label class="form-label">اسلاگ محصول</label>
-                  <input v-model="form.slug" type="text" class="form-control" />
-                  <span v-if="errors.step1.slug" class="text-danger">{{ errors.step1.slug[0] }}</span>
+                  <sluger v-model="form.slug" label="اسلاگ  " :error="errors.step1.slug" />
                 </div>
                 <div class="col-md-12 mb-3">
                   <label class="form-label">آستانه کم بود موجودی</label>
@@ -355,6 +353,7 @@ import { toast } from 'vue3-toastify'
 import axios from 'axios'
 import { useRoute } from 'vue-router'
 import { useAdmin } from '@/stores/modules/admin'
+import sluger from '@/components/shared/sluger.vue'
 
 const store = useAdmin()
 const checkPermission = store.checkPermission
@@ -378,7 +377,7 @@ const steps = ref([
 const form = ref({
   title: '',
   slug: '',
-  low_stock_threshold:'',
+  low_stock_threshold: '',
   images: [],
   description: '',
   categories: [],
@@ -800,19 +799,7 @@ async function saveStep1() {
 
 async function saveStep2() {
   errors.value.step2 = {}
-
-  if (!variantCombinations.value.length) {
-    toast.warning('هیچ تنوعی برای ذخیره وجود ندارد')
-    return
-  }
-
   const validVariants = variantCombinations.value.filter((v) => v.values && v.values.length > 0)
-
-  if (!validVariants.length) {
-    toast.warning('هیچ ترکیب معتبری برای ذخیره وجود ندارد')
-    return
-  }
-
   const formData = new FormData()
   formData.append('product_id', product.value.id)
 
