@@ -241,6 +241,7 @@ import 'vue3-treeselect/dist/vue3-treeselect.css'
 import axios from 'axios'
 import { toast } from 'vue3-toastify'
 import { useAdmin } from '@/stores/modules/admin'
+import moment from 'moment-jalaali';
 
 const store = useAdmin()
 
@@ -644,7 +645,13 @@ async function save() {
         if (parsed.finalPrice && parsed.finalPrice < parsed.basePrice) {
             fd.append('discount_value', parsed.basePrice - parsed.finalPrice)
             fd.append('discount_type', 'fixed')
-            if (parsed.discountEnd) fd.append('discount_end_at', parsed.discountEnd)
+            if (parsed.discountEnd) {
+                const m = moment(jalaliDate, 'jYYYY/jMM/jDD');
+                if (m.isValid()) {
+                    const gregorianDate = m.format('YYYY-MM-DD');
+                    fd.append('discount_end_at', gregorianDate);
+                }
+            }
         }
 
         fd.append('stock', parsed.stock)
