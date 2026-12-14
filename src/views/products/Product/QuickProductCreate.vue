@@ -646,6 +646,7 @@ async function save() {
             fd.append('discount_value', parsed.basePrice - parsed.finalPrice)
             fd.append('discount_type', 'fixed')
             if (parsed.discountEnd) {
+                const jalaliDate = parsed.discountEnd;
                 const m = moment(jalaliDate, 'jYYYY/jMM/jDD');
                 if (m.isValid()) {
                     const gregorianDate = m.format('YYYY-MM-DD');
@@ -676,6 +677,8 @@ async function save() {
         toast.success('محصول با موفقیت ساخته شد ✅')
         resetAll()
     } catch (e) {
+        console.log(e);
+
         if (e.response?.data?.errors) {
             Object.values(e.response.data.errors)
                 .flat()
